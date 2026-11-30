@@ -155,3 +155,7 @@ See [UPSTREAM.md](UPSTREAM.md), [LICENSE](LICENSE),
 Optional Python downloaders, timer units, production paths and source-project
 Git history are not included. The MIT code license does not license private or
 third-party photographs you supply separately.
+
+## 0.1.1 update
+
+Preloading and the last good image remain intact. An image completing after suspension cannot replace the displayed wallpaper. Notifications are ignored while suspended; resume requests current instance configuration. Existing local-only media restrictions, isolated instances, media decoding, route confinement and controls remain unchanged. No production image assets are included.

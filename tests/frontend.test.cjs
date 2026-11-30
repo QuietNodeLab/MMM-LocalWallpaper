@@ -72,3 +72,9 @@ test("empty status cancels in-flight loads and external image origins are reject
   assert.equal(m.loadedUrl, null);
   assert.equal(m.wrapper.style.backgroundImage, "none");
 });
+
+test("suspension invalidates an in-flight load and resumption configures the instance",()=>{
+ const {m,images}=frontend();m.loadImage('/pending.png','pending','');m.suspend();images[0].onload();assert.equal(m.loadedUrl,null);
+ m.socketNotificationReceived('LOCAL_WALLPAPER_IMAGE',{instanceId:'one',url:'/other.png',filename:'other'});assert.equal(images.length,1);
+ m.resume();assert.equal(m.sent.p.instanceId,'one');m.loadImage('/resumed.png','resumed','');images[1].onload();assert.equal(m.imageName,'resumed');
+});

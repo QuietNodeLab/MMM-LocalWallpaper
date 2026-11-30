@@ -32,3 +32,8 @@ Windows without symlink-creation permission, the dedicated symlink unit test is
 explicitly skipped. Optional HTTP controls have no additional authentication and
 are disabled by default. No repository, release, announcement or device deployment
 was created by this preparation.
+
+## 0.1.1 validation — 2026-11-30
+
+Node.js 24.22.0: existing regressions, focused update regressions, JavaScript syntax and JSON examples checked locally. Synthetic local Chrome rendering checked; no production APIs, screenshots, wallpaper assets or calendar data used. Privacy review uses full outgoing diffs plus targeted secret/private-identifier scanning. MIT and upstream license files are unchanged. Physical-display testing was not performed; no production installation or restart is included.
+Existing local HTTP/browser suite passed: decoding, base path, controls, rotation, repeated boot, separate instances and empty-directory recovery. Focused test covers stale completion after suspend and resume.

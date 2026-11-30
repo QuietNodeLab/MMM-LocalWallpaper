@@ -64,6 +64,7 @@ Module.register("MMM-LocalWallpaper", {
       : "";
   },
   socketNotificationReceived(notification, payload) {
+    if (this.suspended) return;
     if (!payload || payload.instanceId !== this.identifier) return;
     if (payload.controlUrl) {
       this.controlUrl = payload.controlUrl;
@@ -101,7 +102,12 @@ Module.register("MMM-LocalWallpaper", {
   notificationReceived(notification) {
     if (notification === "DOM_OBJECTS_CREATED") this.configure();
   },
+  suspend() {
+    ++this.requestId;
+    this.suspended = true;
+  },
   resume() {
+    this.suspended = false;
     this.configure();
   },
 });
